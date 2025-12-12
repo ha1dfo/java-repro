@@ -1,0 +1,17 @@
+load("@rules_java//java:defs.bzl", "java_library", "java_test")
+load("@rules_jvm_external//:defs.bzl", "java_export")
+
+java_export(
+    name = "blahlib",
+    srcs = [
+        "src/main/java/com/foo/bar/BlahLib.java",
+    ],
+    maven_coordinates = "com.foo.bar:blahlib:0.0.1-SNAPSHOT",
+    visibility = ["//visibility:public"],
+    exports = [
+        "@maven//:org_slf4j_slf4j_api",
+    ],
+    deps = [
+        "@maven//:org_slf4j_slf4j_api",
+    ],
+)

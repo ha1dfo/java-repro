@@ -1,0 +1,13 @@
+load("@rules_java//java:defs.bzl", "java_binary")
+
+java_binary(
+    name = "foobar",
+    srcs = ["src/main/java/com/foo/bar/example/FooBarExample.java"],
+    main_class = "com.foo.bar.example.FooBarExample",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//lib/java/foo:blahlib-lib",
+        "@maven//:org_slf4j_slf4j_api",
+        "@maven//:org_slf4j_slf4j_simple",
+    ],
+)

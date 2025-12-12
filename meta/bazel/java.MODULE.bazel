@@ -1,0 +1,32 @@
+bazel_dep(name = "rules_java", version = "8.15.2")
+
+## Use stock java toolchains.
+## TODO: Hook up corretto JDKs to the toolchains.
+toolchains = use_extension("@rules_java//java:extensions.bzl", "toolchains")
+use_repo(toolchains, "remote_java_tools")
+use_repo(toolchains, "remote_java_tools_linux")
+use_repo(toolchains, "remote_java_tools_windows")
+use_repo(toolchains, "remote_java_tools_darwin_x86_64")
+use_repo(toolchains, "remote_java_tools_darwin_arm64")
+
+## Maven compatibility layer. ###################################################
+bazel_dep(name = "rules_jvm_external", version = "6.9")
+
+maven = use_extension("@rules_jvm_external//:extensions.bzl", "maven")
+maven.install(
+    artifacts = [
+        "org.slf4j:slf4j-api:2.0.17",
+        "org.slf4j:slf4j-simple:2.0.17",
+    ],
+    fetch_sources = True,
+    known_contributing_modules = [
+        "playground",
+    ],
+    lock_file = "//:maven_install.json",
+)
+use_repo(
+    maven,
+    # Pinned repo
+    "maven",
+    "unpinned_maven",
+)

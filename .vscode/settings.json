@@ -1,0 +1,17 @@
+{
+    "python.analysis.diagnosticSeverityOverrides": {},
+    "python.analysis.typeCheckingMode": "strict",
+    "java.project.referencedLibraries": {
+        "include": [
+            ".bazel/bin/**/*.jar"
+        ],
+        "exclude": [
+            ".bazel/bin/**/*-src.jar"
+        ]
+    },
+    "java.project.resourceFilters": [
+        "node_modules",
+        "\\.git"
+    ],
+    "java.configuration.updateBuildConfiguration": "interactive"
+}

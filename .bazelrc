@@ -1,0 +1,49 @@
+common --enable_bzlmod
+common --symlink_prefix=.bazel/
+
+build --features strict
+
+build:compile_commands --experimental_action_listener=@hedron_compile_commands//:default_listener
+
+build:linux_amd64 --platforms=//meta/platforms:linux_amd64
+build:linux_amd64 --platform_suffix=amd64
+build:linux_amd64 --@rules_go//go/config:static=true
+build:linux_arm64 --platforms=//meta/platforms:linux_arm64
+build:linux_arm64 --platform_suffix=arm64
+build:linux_arm64 --@rules_go//go/config:static=true
+build:macos_arm64 --platforms=//meta/platforms:macos_arm64
+build:macos_arm64 --platform_suffix=arm64
+build:macos_arm64 --@rules_go//go/config:static=false
+build:windows_amd64 --platforms=//meta/platforms:windows_amd64
+build:windows_amd64 --platform_suffix=amd64
+
+build:java17 --java_language_version=17
+build:java17 --java_runtime_version=17
+build:java17 --tool_java_language_version=17
+build:java17 --tool_java_runtime_version=17
+
+build:java21 --java_language_version=21
+build:java21 --java_runtime_version=21
+build:java21 --tool_java_language_version=21
+build:java21 --tool_java_runtime_version=21
+
+build --experimental_strict_java_deps=strict
+build --explicit_java_test_deps
+
+test --sandbox_default_allow_network=false
+test --test_output=errors
+
+test:verbose --test_output=all --test_arg=-test.v
+
+build:debug --features dbg
+build:debug --strip never
+#build:debug --platform_suffix=debug
+build:debug --verbose_failures --sandbox_debug --toolchain_resolution_debug='@@rules_cc+//cc:current_cc_toolchain,@bazel_tools//tools/cpp:toolchain_type'
+
+coverage --combined_report=lcov
+
+# Allow downloading protoc instead of compiling from source
+common --incompatible_enable_proto_toolchain_resolution
+
+try-import ~/.bazelrc
+try-import %workspace%/.bazelrc.user

@@ -1,0 +1,7 @@
+{
+  "recommendations": [
+    "bazelbuild.vscode-bazel",
+    "redhat.java",
+    "guw.bazel-eclipse-vscode"
+  ]
+}
